@@ -8,12 +8,12 @@
     "test": "echo 'No test suite — static site' && exit 0"
   },
   "devDependencies": {
-    "@deck.gl/core": "9.4.0",
-    "@deck.gl/extensions": "9.4.0",
-    "@deck.gl/layers": "9.4.0",
-    "@deck.gl/maplibre": "9.4.0",
+    "@deck.gl/core": "9.4.2",
+    "@deck.gl/extensions": "9.4.2",
+    "@deck.gl/layers": "9.4.2",
+    "@deck.gl/maplibre": "9.4.2",
     "html-minifier-terser": "^7.2.0",
-    "maplibre-gl": "6.14.0",
-    "terser": "5.48.0"
+    "maplibre-gl": "6.21.0",
+    "terser": "5.51.4"
   }
 }
