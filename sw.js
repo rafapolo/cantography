@@ -42,6 +42,8 @@ self.addEventListener('fetch', e => {
     // grew without end and froze OpenFreeMap's tileset for a whole deploy
     const url = new URL(e.request.url);
     if (url.origin !== location.origin) return;
+    // basel (/basel/) has its own worker and ~150 MB of data: never into this cache
+    if (url.pathname.startsWith('/basel/') || url.pathname === '/basel') return;
     // Page: network-first so deploys show up immediately; cache is the offline fallback
     if (e.request.mode === 'navigate') {
         e.respondWith(

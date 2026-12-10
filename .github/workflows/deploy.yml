@@ -11,11 +11,16 @@ on:
       - 'scripts/*.py'
       - 'scripts/*.sh'
   workflow_dispatch:
+  # a push to rafapolo/basel can ask for a redeploy, so cantography.ch/basel/ follows it
+  repository_dispatch:
+    types: [basel]
 
 permissions:
   contents: read
   pages: write
   id-token: write
+  # deploy-pages lists this run's artifacts through the actions api (same fix as basel, 2026-12-04)
+  actions: read
 
 # Cancel any in-progress deploy for the same branch so stale runs don't
 # queue behind a newer push and waste runner minutes.
@@ -53,6 +58,26 @@ jobs:
 
       - name: Build
         run: bun run build
+
+      # basel (rafapolo/basel) is served under cantography.ch/basel/: a project site can't inherit this domain
+      - name: Checkout basel
+        uses: actions/checkout@v7
+        with:
+          repository: rafapolo/basel
+          path: basel
+
+      # zopfli for basel's meshes (its build skips the .gz copies without uv)
+      - name: Setup uv
+        uses: astral-sh/setup-uv@v6
+
+      - name: Build basel
+        run: |
+          cd basel
+          bun install --frozen-lockfile
+          # basel's own commit names its caches, not cantography's: a cantography-only deploy keeps basel's visitors' cache
+          GITHUB_SHA=$(git rev-parse HEAD) bun run build
+          cd ..
+          cp -r basel/dist dist/basel
 
       - name: Setup Pages
         uses: actions/configure-pages@v6
